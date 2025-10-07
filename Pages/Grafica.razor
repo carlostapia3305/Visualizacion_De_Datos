@@ -1,0 +1,42 @@
+﻿@page "/grafica"
+@inject IJSRuntime JS
+@layout TopNavLayout
+
+<h2 class="mb-4 text-center">Dashboard de Ventas</h2>
+
+<!-- Contenedor de Cards -->
+<div class="d-flex flex-wrap gap-3 mb-4 justify-content-center">
+    <div class="content-card dashboard-card shadow-sm p-4 rounded" style="width: 220px;">
+        <div class="d-flex align-items-center gap-3">
+            <span class="bi bi-currency-dollar fs-2 text-white"></span>
+            <div>
+                <h6>Total Ventas</h6>
+                <p class="display-6">120</p>
+            </div>
+        </div>
+    </div>
+    <div class="content-card dashboard-card shadow-sm p-4 rounded" style="width: 220px;">
+        <div class="d-flex align-items-center gap-3">
+            <span class="bi bi-people fs-2 text-white"></span>
+            <div>
+                <h6>Clientes Activos</h6>
+                <p class="display-6">45</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contenedor de la gráfica -->
+<div class="content-card shadow-sm p-4 rounded">
+    <canvas id="myChart"></canvas>
+</div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("crearGrafica");
+        }
+    }
+}

@@ -1,0 +1,37 @@
+﻿<div class="@NavMenuCssClass sidebar-custom shadow" @onclick="ToggleNavMenu">
+    <nav class="flex-column pt-3">
+        <NavLink class="sidebar-link" href="" Match="NavLinkMatch.All">
+            <span class="bi bi-house-door-fill me-2"></span> Home
+        </NavLink>
+        <NavLink class="sidebar-link" href="cv">
+            <span class="bi bi-person-badge-fill me-2"></span> CV
+        </NavLink>
+        <NavLink class="sidebar-link" href="table">
+            <span class="bi bi-table me-2"></span> Tabla
+        </NavLink>
+        <NavLink class="sidebar-link" href="tarjetfun">
+            <span class="bi bi-card-text me-2"></span> Tarjet Fun
+        </NavLink>
+        <NavLink class="sidebar-link" href="grafica">
+            <span class="bi bi-bar-chart-fill me-2"></span> Gráfica
+        </NavLink>
+        <NavLink class="sidebar-link" href="buscador">
+            <span class="bi bi-search me-2"></span> Buscador
+        </NavLink>
+        <NavLink class="nav-link" href="/cards">
+            <span class="oi oi-layers" aria-hidden="true"></span> Cards
+        </NavLink>
+        
+
+    </nav>
+</div>
+
+@code {
+    private bool collapseNavMenu = false;
+    private string? NavMenuCssClass => collapseNavMenu ? "sidebar-collapsed" : "sidebar-show";
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+}

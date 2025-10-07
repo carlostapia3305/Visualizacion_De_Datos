@@ -1,0 +1,64 @@
+﻿@inherits LayoutComponentBase
+@inject NavigationManager NavManager
+
+<div class="app-layout">
+
+    <!-- Top Navbar solo si no estamos en Home -->
+    @if (!NavManager.Uri.EndsWith("/"))
+    {
+        <nav class="topnav shadow">
+            <a href="/"><i class="fas fa-home"></i> Home</a>
+            <a href="/cv"><i class="fas fa-id-card"></i> CV</a>
+            <a href="/table"><i class="fas fa-table"></i> Tabla</a>
+            <a href="/tarjetfun"><i class="fas fa-th-large"></i> Tarjet Fun</a>
+            <a href="/grafica"><i class="fas fa-chart-bar"></i> Gráfica</a>
+            <a href="/buscador"><i class="fas fa-search"></i> Buscador</a>
+        </nav>
+    }
+
+    <!-- Sidebar -->
+    <div class="@NavMenuCssClass sidebar-custom shadow">
+        <nav class="flex-column pt-3">
+            <NavLink class="sidebar-link" href="" Match="NavLinkMatch.All">
+                <span class="bi bi-house-door-fill me-2"></span> Home
+            </NavLink>
+            <NavLink class="sidebar-link" href="cv">
+                <span class="bi bi-person-badge-fill me-2"></span> CV
+            </NavLink>
+            <NavLink class="sidebar-link" href="table">
+                <span class="bi bi-table me-2"></span> Tabla
+            </NavLink>
+            <NavLink class="sidebar-link" href="tarjetfun">
+                <span class="bi bi-card-text me-2"></span> Tarjet Fun
+            </NavLink>
+            <NavLink class="sidebar-link" href="grafica">
+                <span class="bi bi-bar-chart-fill me-2"></span> Gráfica
+            </NavLink>
+            <NavLink class="sidebar-link" href="buscador">
+                <span class="bi bi-search me-2"></span> Buscador
+            </NavLink>
+            <NavLink class="sidebar-link" href="/cards">
+                <span class="oi oi-layers" aria-hidden="true"></span> Cards
+            </NavLink>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="content p-4">
+            <div class="content-card">
+                @Body
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool collapseNavMenu = false;
+    private string? NavMenuCssClass => collapseNavMenu ? "sidebar-collapsed" : "sidebar-show";
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+}

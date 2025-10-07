@@ -1,0 +1,84 @@
+﻿@page "/buscador"
+@layout TopNavLayout
+
+<h2>Búsqueda por Nombre o ID</h2>
+
+<div class="search-container" style="margin-bottom:20px;">
+    <input type="text" placeholder="Ingrese Nombre o ID..." @bind="searchTerm" />
+    <button @onclick="Buscar">Buscar</button>
+</div>
+
+<table class="table" style="width:100%; border-collapse: collapse;">
+    <thead style="background-color:#2575fc; color:white;">
+        <tr>
+            <th style="padding:8px; border:1px solid #ccc;">ID</th>
+            <th style="padding:8px; border:1px solid #ccc;">Nombre</th>
+            <th style="padding:8px; border:1px solid #ccc;">Descripción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (resultados != null && resultados.Any())
+        {
+            @foreach (var item in resultados)
+            {
+                <tr style="border:1px solid #ccc;">
+                    <td style="padding:8px;">@item.Id</td>
+                    <td style="padding:8px;">@item.Nombre</td>
+                    <td style="padding:8px;">@item.Descripcion</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3" style="padding:8px; text-align:center;">No se encontraron resultados</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private string searchTerm = string.Empty;
+
+    // Lista de ejemplo funcional
+    private List<Elemento> elementos = new()
+    {
+        new Elemento { Id = 1, Nombre = "Juan Pérez", Descripcion = "Estudiante de Ingeniería" },
+        new Elemento { Id = 2, Nombre = "María López", Descripcion = "Desarrolladora Blazor" },
+        new Elemento { Id = 3, Nombre = "Carlos Tapia", Descripcion = "Proyecto de CV en Blazor" },
+        new Elemento { Id = 4, Nombre = "Ana Martínez", Descripcion = "Diseñadora UI/UX" },
+        new Elemento { Id = 5, Nombre = "Luis Gómez", Descripcion = "Administrador de base de datos" }
+    };
+
+    private List<Elemento> resultados;
+
+    protected override void OnInitialized()
+    {
+        // Inicializamos la lista de resultados con todos los elementos
+        resultados = elementos.ToList();
+    }
+
+    private void Buscar()
+    {
+        if (string.IsNullOrWhiteSpace(searchTerm))
+        {
+            resultados = elementos.ToList(); // Mostrar todos si no hay búsqueda
+        }
+        else
+        {
+            resultados = elementos
+                .Where(e =>
+                    e.Nombre.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                    e.Id.ToString() == searchTerm
+                )
+                .ToList();
+        }
+    }
+
+    public class Elemento
+    {
+        public int Id { get; set; }
+        public string Nombre { get; set; }
+        public string Descripcion { get; set; }
+    }
+}

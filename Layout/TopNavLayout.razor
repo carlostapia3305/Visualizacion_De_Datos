@@ -1,0 +1,39 @@
+﻿@inherits LayoutComponentBase
+
+@if (loading)
+{
+    <div class="loader">
+        <p>Cargando...</p>
+    </div>
+}
+else
+{
+    <nav class="topnav">
+        <a href="/"><i class="fas fa-home"></i> Home</a>
+        <a href="/cv"><i class="fas fa-id-card"></i> CV</a>
+        <a href="/buscador"><i class="fas fa-search"></i> Búsqueda</a>
+        <a href="/grafica"><i class="fas fa-chart-bar"></i> Gráficas</a>
+        <a href="/table"><i class="fas fa-table"></i> Tabla</a>
+        <a href="/tarjetfun"><i class="fas fa-th-large"></i> Tarjetas</a>
+        <li><NavLink href="/cards">Cards</NavLink></li>
+
+    </nav>
+
+    <div class="content">
+        @Body
+    </div>
+}
+
+@code {
+    private bool loading = true;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Task.Delay(800); // Simula la carga inicial
+            loading = false;
+            StateHasChanged(); // Fuerza a renderizar la página
+        }
+    }
+}

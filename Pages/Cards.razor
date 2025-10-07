@@ -1,0 +1,60 @@
+﻿@page "/cards"
+
+<div class="cards-container">
+    <div class="tabs">
+        <button class="tab active">FLIGHT</button>
+        <button class="tab">CAR</button>
+        <button class="tab">HOTEL</button>
+        <button class="tab">TRANSFER</button>
+    </div>
+
+    <div class="card-form">
+        <h2>BOOK A FLIGHT</h2>
+
+        <div class="form-row">
+            <label>From:</label>
+            <select>
+                <option>Select airport</option>
+            </select>
+
+            <label>Adult:</label>
+            <input type="number" value="1" min="0" />
+        </div>
+
+        <div class="form-row">
+            <label>To:</label>
+            <select>
+                <option>Select airport</option>
+            </select>
+
+            <label>Child (2-11yrs):</label>
+            <input type="number" value="0" min="0" />
+        </div>
+
+        <div class="form-row">
+            <label>Outward:</label>
+            <input type="date" />
+
+            <label>Infant (0-23 months):</label>
+            <input type="number" value="0" min="0" />
+        </div>
+
+        <div class="form-row">
+            <label>Return:</label>
+            <input type="date" />
+            <div class="checkbox">
+                <input type="checkbox" />
+                <span>I have flexible dates</span>
+            </div>
+        </div>
+
+        <div class="form-footer">
+            <div class="radio-group">
+                <label><input type="radio" name="trip" checked /> Return</label>
+                <label><input type="radio" name="trip" /> One Way</label>
+            </div>
+
+            <button class="btn-search">Search Flights →</button>
+        </div>
+    </div>
+</div>
